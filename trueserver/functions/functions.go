@@ -90,3 +90,10 @@ func DescribeM_AllMembers(members []data.Member) string {
 	}
 	return s_string
 }
+
+func AddPointMAndReport(member *data.Member, p int) string {
+	member.AddPointM(p)
+	s_string := "<<メソッドによる得点アップサービス>>\n"
+	s_string += fmt.Sprintf("%sさんのポイント%d点アップ", member.Name, p)
+	return s_string
+}

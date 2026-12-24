@@ -8,6 +8,13 @@ type Member struct {
 	Coeff float64
 }
 
+type Traveller struct {
+	Name   string
+	X      int
+	Y      int
+	Record string
+}
+
 func Effective(m Member) float64 {
 	return float64(m.Point) * m.Coeff
 }
@@ -41,4 +48,30 @@ func (member Member) EffectiveM() float64 {
 
 func (member Member) DescribeM() string {
 	return fmt.Sprintf("%sさんのポイントは%d点、有効ポイントは%.2f点", member.Name, member.Point, member.EffectiveM())
+}
+
+func (member *Member) AddPointM(p int) {
+	member.Point += p
+}
+
+func CreateTraveller(name string, x int, y int) Traveller {
+	t := Traveller{}
+	t.Name = name
+	t.X = x
+	t.Y = y
+	t.Record = fmt.Sprintf("%sさん(%d,%d)地点よりスタート\n", t.Name, t.X, t.Y)
+	return t
+}
+
+func (t Traveller) Travel(x int, y int) Traveller { //これメソッドでいいよな？
+	t.X = x
+	t.Y = y
+	t.Record += fmt.Sprintf("(%d,%d)へ移動\n", x, y)
+	return t
+	//よくなかった、連結のためだった
+}
+
+func (t Traveller) Goal() Traveller {
+	t.Record += "到着です\n"
+	return t
 }
